@@ -1,0 +1,64 @@
+= Query Wiki 
+
+== Response formats 
+
+.Query response Marand 
+[source,json]
+----
+{
+  "meta": {
+    "href": "http://thinkehr2.marand.si:8082/rest/v1/query/?aql=select%20o/data%5Bat0002%5D/events%5Bat0003%20and%20name/value%3D'Any%20event'%5D/data%5Bat0001%5D/items%5Bat0004%5D/value/magnitude%20as%20temperature,%20o/data%5Bat0002%5D/events%5Bat0003%20and%20name/value%3D'Any%20event'%5D/data%5Bat0001%5D/items%5Bat0004%5D/value/units%20as%20unit%20from%20EHR%20CONTAINS%20Observation%20o%5BopenEHR-EHR-OBSERVATION.body_temperature-zn.v1%5D%20WHERE%20o/data%5Bat0002%5D/events%5Bat0003%20and%20name/value%3D'Any%20event'%5D/data%5Bat0001%5D/items%5Bat0004%5D/value/magnitude%20%3E%2038.5%20order%20by%20temperature%20desc%20fetch%203"
+  },
+  "aql": "select o/data[at0002]/events[at0003 and name/value='Any event']/data[at0001]/items[at0004]/value/magnitude as temperature, o/data[at0002]/events[at0003 and name/value='Any event']/data[at0001]/items[at0004]/value/units as unit from EHR CONTAINS Observation o[openEHR-EHR-OBSERVATION.body_temperature-zn.v1] WHERE o/data[at0002]/events[at0003 and name/value='Any event']/data[at0001]/items[at0004]/value/magnitude > 38.5 order by temperature desc fetch 3",
+  "executedAql": "select o/data[at0002]/events[at0003 and name/value='Any event']/data[at0001]/items[at0004]/value/magnitude as temperature, o/data[at0002]/events[at0003 and name/value='Any event']/data[at0001]/items[at0004]/value/units as unit from EHR CONTAINS Observation o[openEHR-EHR-OBSERVATION.body_temperature-zn.v1] WHERE o/data[at0002]/events[at0003 and name/value='Any event']/data[at0001]/items[at0004]/value/magnitude > 38.5 order by temperature desc fetch 3",
+  "resultSet": [
+    {
+      "unit": "°C",
+      "temperature": 39.8
+    },
+    {
+      "unit": "°C",
+      "temperature": 39.4
+    },
+    {
+      "unit": "°C",
+      "temperature": 38.8
+    }
+  ]
+}
+----
+.Query response DIPS 
+[source, json]
+----
+{
+  "_type": "RESULTSET",
+  "_schemaVersion": "1.0.0",
+  "_format": "raw",
+  "_created": "2017-08-19T00:25:47.568+02:00",
+  "_generator": "DIPS.OpenEhr.ResultSets.Serialization.Json.ResultSetJsonWriter (5.0.0.0)",
+  "name": null,
+  "totalResults": 1,
+  "columns": [
+    {
+      "name": "startTime",
+      "path": "/context/start_time"
+    },
+    {
+      "name": "cid",
+      "path": "/uid"
+    }
+  ],
+  "rows": [
+    [
+      {
+        "_type": "DV_DATE_TIME",
+        "value": "2017-02-16T13:50:11.308+01:00"
+      },
+      {
+        "_type": "OBJECT_VERSION_ID",
+        "value": "90910cf0-66a0-4382-b1f8-c0f27e81b42d::default::1"
+      }
+    ]
+  ]
+}
+----
